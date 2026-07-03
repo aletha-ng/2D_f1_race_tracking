@@ -39,6 +39,6 @@ python race_tracking_clean_lap.py
 [OpenF1 API](https://openf1.org) — free, open-source F1 telemetry data (2023+)
 
 ## Credits
-Inspired by a similar F1 telemetry visualization project I came across online.
+Inspired by Tom Shaw's F1 telemetry visualization project I came across online.
+Credits: https://www.tomshaw.dev/projects 
 Built independently from scratch using the OpenF1 API.
-<!-- TODO: add link to original project when found -->
