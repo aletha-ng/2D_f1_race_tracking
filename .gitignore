@@ -17,5 +17,5 @@ cache/
 # macOS
 .DS_Store
 
-# VS Code (optional, if you don't want to share settings)
+# VS Code 
 .vscode/

@@ -51,6 +51,21 @@ def fetch_session(country_name: str,
     return sessions[0]
 
 
+#Fetch session by key 
+def fetch_session_by_key(session_key: int) -> dict:
+    response = requests.get(
+        "https://api.openf1.org/v1/sessions",
+        params={"session_key": session_key},
+    )
+    
+    response.raise_for_status()
+    sessions = response.json()
+    
+    if not sessions:
+        raise ValueError(f"No session found for session key {session_key}")
+    return sessions[0]
+   
+
 #Fetch drivers
 def fetch_drivers(session_key: int) -> list:
     driver_response = requests.get(
@@ -105,7 +120,7 @@ def fetch_location_data(session_key: int,
     location_data_per_driver = {}
     
     for driver_num in driver_numbers:
-        cache_file = f"{CACHE_DIR}/session_{session_key}_driver_{driver_num}_lap{chosen_lap['lap_number']}.json"
+        cache_file = f"{CACHE_DIR}/session_{session_key}_driver_{driver_num}_{slice_start_str[:10]}.json"
         
         if os.path.exists(cache_file):
             with open(cache_file) as f:
